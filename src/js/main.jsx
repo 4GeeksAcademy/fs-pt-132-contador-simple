@@ -9,10 +9,16 @@ import "bootstrap"
 import '../styles/index.css'
 
 // components
-import Home from './components/Home';
+import Segundero from './components/Segundero';
 
-ReactDOM.createRoot(document.getElementById('root')).render(
-  <React.StrictMode>
-    <Home/>
-  </React.StrictMode>,
-)
+let counter = 0;
+const root = ReactDOM.createRoot(document.getElementById('root'));
+
+setInterval(() => {
+  root.render(
+    <React.StrictMode>
+      <Segundero seconds={counter} />
+    </React.StrictMode>
+  );
+  counter++;
+}, 1000);
